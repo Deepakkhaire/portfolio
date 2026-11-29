@@ -37,6 +37,13 @@ export const routes: Routes = [
                 .then(m => m.Messages)
     },
     {
+        path: 'admin/projects',
+        canActivate: [authGuard],
+        loadComponent: () =>
+            import('./features/admin/manage-projects/manage-projects')
+                .then(m => m.ManageProjects)
+    },
+    {
         path: '**',
         redirectTo: ''
     }

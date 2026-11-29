@@ -1,13 +1,22 @@
-import Router from "express"
 
-import {getProjects, getAdminProjects, createProject, updateProject, deleteProject} from "../controllers/project.controller.js";
-import { verifyAdmin }  from "../middleware/auth.middleware.js";
+import { Router } from 'express';
+
+import {
+    getProjects,
+    getAdminProjects,
+    createProject,
+    updateProject,
+    deleteProject
+} from '../controllers/project.controller.js';
+
+import { verifyAdmin } from '../middleware/auth.middleware.js';
 
 const router = Router();
-// public apis
+
+// Public API
 router.get('/', getProjects);
 
-// protectd apis 
+// Protected Admin APIs
 router.get('/admin', verifyAdmin, getAdminProjects);
 router.post('/', verifyAdmin, createProject);
 router.put('/:id', verifyAdmin, updateProject);

@@ -17,7 +17,7 @@ export class Messages implements OnInit {
   messages = signal<ContactMessage[]>([]);
   selectedMessage: ContactMessage | null = null;
 
-  loading = false;
+  loading = signal(false);
   errorMessage = '';
   successMessage = '';
 
@@ -34,7 +34,7 @@ export class Messages implements OnInit {
   }
 
   loadMessages(): void {
-    this.loading = true;
+    this.loading.set(true);
     this.errorMessage = '';
 
     this.contactService
@@ -42,13 +42,13 @@ export class Messages implements OnInit {
       .subscribe({
         next: (response : any) => {
           this.messages.set(response.data)
+          this.loading.set(false);
           this.totalMessages = response.pagination.total;
           this.totalPages = response.pagination.totalPages;
           this.unreadCount = response.unreadCount;
-          this.loading = false;
         },
         error: (error) => {
-          this.loading = false;
+          this.loading.set(false);
           this.errorMessage =
             error.error?.message || 'Unable to load messages.';
         }
@@ -71,10 +71,12 @@ export class Messages implements OnInit {
   }
 
   markAsRead(message: ContactMessage): void {
+    console.log(message);
+    
     this.contactService.markAsRead(message._id).subscribe({
       next: () => {
         message.isRead = true;
-
+        
         if (this.selectedMessage?._id === message._id) {
           this.selectedMessage = { ...message };
         }

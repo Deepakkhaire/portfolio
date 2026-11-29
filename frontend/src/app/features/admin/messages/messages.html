@@ -39,7 +39,7 @@
                 </button>
             </div>
 
-            @if (loading) {
+            @if (loading()) {
             <div class="empty-state">Loading messages...</div>
             } @else if (messages().length === 0) {
             <div class="empty-state">

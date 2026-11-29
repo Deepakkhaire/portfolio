@@ -5,8 +5,7 @@ import Admin from "../models/admin.model.js";
 
 export const verifyAdmin = async (req, res, next) => {
     try {
-        const authHeader = req.headers.authorization
-        console.log(authHeader,'auth');
+        const authHeader = req.headers.authorization;
         
         if (!authHeader?.startsWith('Bearer ')) {
             return res.status(401).json({

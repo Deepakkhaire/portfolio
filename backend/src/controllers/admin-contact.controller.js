@@ -43,8 +43,7 @@ export const getAllMessage = async (req, res, next)=>{
 // mark as read messages
 export const markAsReadMessage = async (req, res, next)=>{
     try{
-        const {id} = req.params.id;
-
+        const {id} = req.params;
         if(!mongoose.isValidObjectId(id)){
             return res.status(400).json({
                 success : false,

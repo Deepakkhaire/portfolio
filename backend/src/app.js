@@ -38,13 +38,13 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/admin/contacts', adminContactRoutes);
 
-app.use(errorHandler);
-
 app.use((req, res)=>{
     res.status(404).json({
         success : false,
         message : "Page not found!"
     });
 });
+app.use(errorHandler);
+
 
 export default app;

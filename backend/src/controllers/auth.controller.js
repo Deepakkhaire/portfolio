@@ -74,7 +74,6 @@ export const getAdminProfile = async (req, res, next) => {
     const admin = await Admin.findById(req.admin.id).select(
       '_id name email createdAt'
     );
-    console.log(admin,'dddd');
     
     if (!admin) {
       return res.status(404).json({
