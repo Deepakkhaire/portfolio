@@ -1,0 +1,63 @@
+
+<div class="dashboard-page">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">DK</span>
+      <span>Portfolio Admin</span>
+    </div>
+
+    <nav>
+      <a class="active">Dashboard</a>
+      <a>Projects</a>
+      <a routerLink="/admin/messages">Messages</a>
+      <a>Skills</a>
+      <a>Experience</a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      ↪ Logout
+    </button>
+  </aside>
+
+  <main class="dashboard-content">
+    <header class="dashboard-header">
+      <div>
+        <span class="section-label">OVERVIEW</span>
+        <h1>Dashboard</h1>
+      </div>
+
+      <div class="admin-profile">
+        <span class="avatar">DK</span>
+        <span>{{ adminName() }}</span>
+      </div>
+    </header>
+
+    <section class="welcome-card">
+      <span>WELCOME BACK 👋</span>
+      <h2>Hello, {{ adminName() }}!</h2>
+      <p>Manage your portfolio content from one place.</p>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="stat-card">
+        <span>Total Projects</span>
+        <h2>--</h2>
+        <p>Project management coming next</p>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Messages</span>
+        <h2>--</h2>
+        <p>Message management coming next</p>
+      </div>
+
+      <div class="stat-card">
+        <span>Portfolio Status</span>
+        <h2 class="online">Online</h2>
+        <p>Your portfolio is accessible</p>
+      </div>
+    </section>
+
+  </main>
+</div>

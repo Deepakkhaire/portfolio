@@ -1,0 +1,73 @@
+
+<section class="experience-section" id="experience">
+  <div class="section-container">
+
+    <div class="section-heading">
+      <span class="section-label">MY JOURNEY</span>
+      <h2>Work <span>Experience</span></h2>
+      <p>My professional journey and the experience I've gained along the way.</p>
+    </div>
+
+    <div class="timeline">
+
+      @for (item of experiences; track item.company + item.role) {
+        <article class="timeline-item">
+
+          <div class="timeline-marker">
+            <span></span>
+          </div>
+
+          <div class="experience-card">
+
+            <div class="experience-top">
+              <div>
+                <span class="employment-type">
+                  {{ item.employmentType }}
+                </span>
+
+                <h3>{{ item.role }}</h3>
+
+                <h4>{{ item.company }}</h4>
+              </div>
+
+              @if (item.current) {
+                <span class="current-badge">
+                  <span></span>
+                  Current
+                </span>
+              }
+            </div>
+
+            <div class="experience-meta">
+              <span>▣ {{ item.duration }}</span>
+              <span>⌖ {{ item.location }}</span>
+            </div>
+
+            <p class="experience-description">
+              {{ item.description }}
+            </p>
+
+            <div class="responsibilities">
+              <h5>Key Responsibilities</h5>
+
+              <ul>
+                @for (responsibility of item.responsibilities; track responsibility) {
+                  <li>{{ responsibility }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="experience-technologies">
+              @for (tech of item.technologies; track tech) {
+                <span>{{ tech }}</span>
+              }
+            </div>
+
+          </div>
+        </article>
+      }
+
+    </div>
+
+  </div>
+</section>

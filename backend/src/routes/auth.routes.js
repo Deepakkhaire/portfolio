@@ -1,0 +1,23 @@
+import {Router} from "express";
+import { adminLogin, getAdminProfile } from "../controllers/auth.controller.js";
+import { verifyAdmin } from "../middleware/auth.middleware.js";
+import rateLimit from 'express-rate-limit';
+
+const router = Router();
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many login attempts. Please try again later.'
+  }
+});
+
+router.post('/login', loginLimiter, adminLogin);
+
+router.get('/me', verifyAdmin, getAdminProfile)
+
+export default router;

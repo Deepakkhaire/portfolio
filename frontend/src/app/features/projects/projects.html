@@ -1,0 +1,122 @@
+
+<section class="projects-section" id="projects">
+  <div class="section-container">
+
+    <!-- Section heading -->
+    <div class="section-heading">
+      <span class="section-label">MY RECENT WORK</span>
+
+      <h2>Featured <span>Projects</span></h2>
+
+      <p>
+        Some of the projects I've worked on and the ideas I've brought to life.
+      </p>
+    </div>
+
+    <!-- Projects grid -->
+    <div class="projects-grid">
+
+      @for (project of projects; track project.title) {
+        <article class="project-card">
+
+          <!-- Project preview -->
+          <div
+            class="project-preview"
+            [class]=" 'project-preview ' + project.theme">
+
+            <div class="preview-topbar">
+              <div class="preview-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="preview-label">PROJECT PREVIEW</span>
+            </div>
+
+            <div class="preview-content">
+              <div class="preview-icon">
+                {{ project.icon }}
+              </div>
+
+              <h3>{{ project.title }}</h3>
+
+              <div class="preview-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            @if (project.featured) {
+              <span class="featured-label">
+                ✦ Featured
+              </span>
+            }
+          </div>
+
+          <!-- Project details -->
+          <div class="project-content">
+
+            <span class="project-category">
+              {{ project.category }}
+            </span>
+
+            <h3>{{ project.title }}</h3>
+
+            <p class="project-description">
+              {{ project.description }}
+            </p>
+
+            <!-- Technologies -->
+            <div class="project-technologies">
+              @for (tech of project.technologies; track tech) {
+                <span>{{ tech }}</span>
+              }
+            </div>
+
+            <!-- Project links -->
+            <div class="project-links">
+
+              <a
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link github-link">
+                <span>GitHub</span>
+                <span>↗</span>
+              </a>
+
+              @if (project.liveUrl) {
+                <a
+                  [href]="project.liveUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link live-link">
+                  <span>Live Demo</span>
+                  <span>↗</span>
+                </a>
+              }
+
+            </div>
+
+          </div>
+        </article>
+      }
+
+    </div>
+
+    <!-- GitHub footer -->
+    <div class="projects-footer">
+      <p>Want to see more of my work?</p>
+
+      <a
+        href="https://github.com/Deepakkhaire"
+        target="_blank"
+        rel="noopener noreferrer">
+        Explore My GitHub <span>↗</span>
+      </a>
+    </div>
+
+  </div>
+</section>

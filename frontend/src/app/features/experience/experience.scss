@@ -1,0 +1,272 @@
+
+:host {
+  display: block;
+}
+
+.experience-section {
+  padding: 110px 24px;
+  background: #080b12;
+  color: #f8fafc;
+}
+
+.section-container {
+  width: min(1000px, 100%);
+  margin: auto;
+}
+
+.section-heading {
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.section-label {
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  margin: 13px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.section-heading h2 span {
+  color: #38bdf8;
+}
+
+.section-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Timeline */
+
+.timeline {
+  position: relative;
+  padding-left: 35px;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    #38bdf8,
+    rgba(56, 189, 248, 0.08)
+  );
+  content: '';
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 35px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 28px;
+  left: -35px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #38bdf8;
+  border-radius: 50%;
+  background: #080b12;
+}
+
+.timeline-marker span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+/* Experience card */
+
+.experience-card {
+  padding: 28px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #111827, #0e1522);
+  transition: 0.3s ease;
+}
+
+.experience-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateX(5px);
+}
+
+.experience-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.employment-type {
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.experience-top h3 {
+  margin: 10px 0 5px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+}
+
+.experience-top h4 {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 20px;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.07);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.current-badge span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.experience-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 20px 0;
+  padding: 13px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.experience-meta span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.experience-description {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.responsibilities h5 {
+  margin: 24px 0 12px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.responsibilities ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.responsibilities li {
+  position: relative;
+  padding-left: 20px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.responsibilities li::before {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  content: '';
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.experience-technologies span {
+  padding: 7px 10px;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 6px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.06);
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    padding: 75px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 45px;
+  }
+
+  .timeline {
+    padding-left: 25px;
+  }
+
+  .timeline-marker {
+    left: -25px;
+  }
+
+  .timeline::before {
+    left: 7px;
+  }
+
+  .experience-card {
+    padding: 19px;
+  }
+
+  .experience-top {
+    flex-direction: column;
+  }
+
+  .experience-top h3 {
+    font-size: 20px;
+  }
+
+  .experience-meta {
+    gap: 12px;
+  }
+
+  .experience-card:hover {
+    transform: none;
+  }
+}

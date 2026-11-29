@@ -1,0 +1,172 @@
+<section class="messages-page">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">ADMIN PANEL</span>
+            <h1>Contact Messages</h1>
+            <p>Manage messages received through your portfolio.</p>
+        </div>
+
+        <div class="unread-card">
+            <span class="unread-number">{{ unreadCount }}</span>
+            <span>Unread Messages</span>
+        </div>
+    </div>
+
+    @if (successMessage) {
+    <div class="alert success">{{ successMessage }}</div>
+    }
+
+    @if (errorMessage) {
+    <div class="alert error">{{ errorMessage }}</div>
+    }
+
+    <div class="messages-layout">
+
+        <div class="messages-list-card">
+
+            <div class="filter-tabs">
+                <button [class.active]="status === 'all'" (click)="changeStatus('all')">
+                    All Messages
+                </button>
+
+                <button [class.active]="status === 'unread'" (click)="changeStatus('unread')">
+                    Unread
+                </button>
+
+                <button [class.active]="status === 'read'" (click)="changeStatus('read')">
+                    Read
+                </button>
+            </div>
+
+            @if (loading) {
+            <div class="empty-state">Loading messages...</div>
+            } @else if (messages().length === 0) {
+            <div class="empty-state">
+                <h3>No messages found</h3>
+                <p>Contact messages will appear here.</p>
+            </div>
+            } @else {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (message of messages(); track message._id) {
+                        <tr [class.unread-row]="!message.isRead">
+                            <td>
+                                <div class="sender">
+                                    <span class="avatar">
+                                        {{ message.name.charAt(0).toUpperCase() }}
+                                    </span>
+                                    <div>
+                                        <strong>{{ message.name }}</strong>
+                                        <small>{{ message.email }}</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>{{ message.subject }}</td>
+
+                            <td>{{ message.createdAt | date:'dd MMM yyyy' }}</td>
+
+                            <td>
+                                <span class="status-badge" [class.read]="message.isRead"
+                                    [class.unread]="!message.isRead">
+                                    {{ message.isRead ? 'Read' : 'Unread' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="view-btn" (click)="openMessage(message)">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <span>
+                    {{ totalMessages }} total messages
+                </span>
+
+                <div class="pagination-actions">
+                    <button (click)="previousPage()" [disabled]="currentPage <= 1">
+                        Previous
+                    </button>
+
+                    <span>{{ currentPage }} / {{ totalPages || 1 }}</span>
+
+                    <button (click)="nextPage()" [disabled]="currentPage >= totalPages">
+                        Next
+                    </button>
+                </div>
+            </div>
+            }
+        </div>
+
+        @if (selectedMessage; as message) {
+        <aside class="message-detail">
+
+            <div class="detail-header">
+                <div>
+                    <span class="eyebrow">MESSAGE DETAILS</span>
+                    <h2>Message</h2>
+                </div>
+
+                <button class="close-btn" (click)="closeMessage()">×</button>
+            </div>
+
+            <div class="detail-field">
+                <label>Sender</label>
+                <strong>{{ message.name }}</strong>
+            </div>
+
+            <div class="detail-field">
+                <label>Email</label>
+                <a [href]="'mailto:' + message.email">
+                    {{ message.email }}
+                </a>
+            </div>
+
+            <div class="detail-field">
+                <label>Subject</label>
+                <strong>{{ message.subject }}</strong>
+            </div>
+
+            <div class="detail-field">
+                <label>Received</label>
+                <span>{{ message.createdAt | date:'dd MMM yyyy, hh:mm a' }}</span>
+            </div>
+
+            <div class="detail-field">
+                <label>Message</label>
+                <p class="message-content">{{ message.message }}</p>
+            </div>
+
+            <div class="detail-actions">
+                <a class="reply-btn" [href]="'mailto:' + message.email">
+                    Reply by Email
+                </a>
+
+                <button class="delete-btn" (click)="deleteMessage(message)">
+                    Delete Message
+                </button>
+            </div>
+
+        </aside>
+        }
+
+    </div>
+</section>

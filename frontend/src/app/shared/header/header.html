@@ -1,0 +1,49 @@
+
+<header class="site-header">
+  <nav class="navbar container">
+    <a class="brand" href="#home" (click)="closeMenu()">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>Deepak<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="desktop-nav">
+      @for (link of navLinks; track link.href) {
+        <a
+          [href]="link.href"
+          [class.active]="link.label === 'Home'">
+          {{ link.label }}
+        </a>
+      }
+    </div>
+
+    <a class="nav-contact" href="#contact">
+      Let's Talk <span>↗</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()">
+      @if (menuOpen()) {
+        <span class="close-icon">×</span>
+      } @else {
+        <span class="hamburger-icon">☰</span>
+      }
+    </button>
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="mobile-nav">
+      @for (link of navLinks; track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">
+          {{ link.label }}
+        </a>
+      }
+      <a href="#contact" class="mobile-contact" (click)="closeMenu()">
+        Let's Talk ↗
+      </a>
+    </div>
+  }
+</header>

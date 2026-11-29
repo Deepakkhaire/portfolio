@@ -1,0 +1,138 @@
+
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+
+    <div class="section-heading">
+      <span class="section-label">GET IN TOUCH</span>
+      <h2>Let's Work <span>Together</span></h2>
+      <p>
+        Have a project in mind or want to discuss an opportunity?
+        Feel free to reach out. I'd love to hear from you.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Contact Information -->
+      <div class="contact-info">
+
+        <div class="contact-card">
+          <div class="contact-icon">✉</div>
+          <div>
+            <h3>Email Me</h3>
+            <a href="mailto:your-email@example.com">
+              your-email@example.com
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">⌖</div>
+          <div>
+            <h3>Location</h3>
+            <p>India</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">⌘</div>
+          <div>
+            <h3>GitHub</h3>
+            <a href="https://github.com/Deepakkhaire"
+               target="_blank"
+               rel="noopener noreferrer">
+              github.com/Deepakkhaire
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">in</div>
+          <div>
+            <h3>LinkedIn</h3>
+            <a href="https://www.linkedin.com/in/deepak-khaire-2993b11b5/"
+               target="_blank"
+               rel="noopener noreferrer">
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contact Form -->
+      <form class="contact-form"
+            [formGroup]="contactForm"
+            (ngSubmit)="onSubmit()">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input id="name"
+                   type="text"
+                   placeholder="Enter your name"
+                   formControlName="name">
+
+            @if (contactForm.controls.name.touched &&
+                 contactForm.controls.name.invalid) {
+              <small>Please enter at least 2 characters.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input id="email"
+                   type="email"
+                   placeholder="Enter your email"
+                   formControlName="email">
+
+            @if (contactForm.controls.email.touched &&
+                 contactForm.controls.email.invalid) {
+              <small>Please enter a valid email.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input id="subject"
+                 type="text"
+                 placeholder="What is this about?"
+                 formControlName="subject">
+
+          @if (contactForm.controls.subject.touched &&
+               contactForm.controls.subject.invalid) {
+            <small>Subject must contain at least 3 characters.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message"
+                    rows="5"
+                    placeholder="Write your message here..."
+                    formControlName="message"></textarea>
+
+          @if (contactForm.controls.message.touched &&
+               contactForm.controls.message.invalid) {
+            <small>Message must contain at least 10 characters.</small>
+          }
+        </div>
+
+        @if (successMessage) {
+          <div class="form-success">{{ successMessage }}</div>
+        }
+
+        @if (errorMessage) {
+          <div class="form-error">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Sending...' : 'Send Message →' }}
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
