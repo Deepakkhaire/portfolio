@@ -6,7 +6,7 @@ import Project from '../models/projects.model.js';
 const projectSchema = z.object({
     title: z.string().trim().min(2).max(120),
     description: z.string().trim().min(10).max(2000),
-    image: z.string().trim().max(1000).default(''),
+    image: z.string().trim().default(''),
     technologies: z.array(
         z.string().trim().min(1).max(40)
     ).max(20).default([]),

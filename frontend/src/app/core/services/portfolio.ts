@@ -41,6 +41,25 @@ export interface ProjectPayload {
   featured: boolean;
   isPublished: boolean;
 }
+export interface Project {
+  _id: string;
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  githubUrl: string;
+  liveUrl: string;
+  featured: boolean;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectsResponse {
+  success: boolean;
+  message?: string;
+  data: Project[];
+}
 @Service()
 export class Portfolio {
   private http = inject(HttpClient);
@@ -57,6 +76,10 @@ export class Portfolio {
     return this.http.get<ProjectResponse>(
       `${this.apiUrl}/api/projects/admin`,
     );
+  }
+
+  getProjects(): Observable<ProjectsResponse> {
+    return this.http.get<ProjectsResponse>(`${this.apiUrl}/api/projects`);
   }
 
   createProject(data: ProjectPayload): Observable<SingleProjectResponse> {
