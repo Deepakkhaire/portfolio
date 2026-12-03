@@ -1,3 +1,4 @@
-export enum Environment {
-    BASE_URL = "http://localhost:5000"
+export const Environment = {
+    production : true,
+    BASE_URL : "https://portfolio-backend-45cp.onrender.com"
 }
