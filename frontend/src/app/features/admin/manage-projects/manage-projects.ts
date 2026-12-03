@@ -1,5 +1,5 @@
 
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 
 import {
@@ -25,15 +25,15 @@ export class ManageProjects implements OnInit {
   projects: Project[] = [];
   filteredProjects: Project[] = [];
 
-  loading = false;
-  submitting = false;
-  modalOpen = false;
+  loading = signal(false);
+  submitting = signal(false);
+  modalOpen = signal(false);
 
   editingId: string | null = null;
-  searchText = '';
+  searchText = signal('');
 
-  errorMessage = '';
-  successMessage = '';
+  errorMessage = signal('');
+  successMessage = signal('');
 
   projectForm = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
@@ -51,24 +51,24 @@ export class ManageProjects implements OnInit {
   }
 
   loadProjects(): void {
-    this.loading = true;
+    this.loading.set(true);
 
     this.projectService.getAdminProjects().subscribe({
       next: (response) => {
         this.projects = response.data || [];
         this.filterProjects();
-        this.loading = false;
+        this.loading.set(false);
       },
       error: (error) => {
-        this.errorMessage =
-          error.error?.message || 'Unable to load projects.';
-        this.loading = false;
+        this.errorMessage.set(
+          error.error?.message || 'Unable to load projects.');
+        this.loading.set(false);
       }
     });
   }
 
   filterProjects(): void {
-    const search = this.searchText.trim().toLowerCase();
+    const search = this.searchText().trim().toLowerCase();
 
     this.filteredProjects = this.projects?.filter(project =>
       project.title.toLowerCase().includes(search) ||
@@ -91,8 +91,8 @@ export class ManageProjects implements OnInit {
       isPublished: true
     });
 
-    this.errorMessage = '';
-    this.modalOpen = true;
+    this.errorMessage.set('');
+    this.modalOpen.set(true);
   }
 
   openEditModal(project: Project): void {
@@ -109,12 +109,12 @@ export class ManageProjects implements OnInit {
       isPublished: project.isPublished
     });
 
-    this.errorMessage = '';
-    this.modalOpen = true;
+    this.errorMessage.set('');
+    this.modalOpen.set(true);
   }
 
   closeModal(): void {
-    this.modalOpen = false;
+    this.modalOpen.set(false);
     this.editingId = null;
   }
 
@@ -141,12 +141,12 @@ export class ManageProjects implements OnInit {
     };
 
     if (payload.technologies.length > 20) {
-      this.errorMessage = 'Maximum 20 technologies are allowed.';
+      this.errorMessage.set('Maximum 20 technologies are allowed.');
       return;
     }
 
-    this.submitting = true;
-    this.errorMessage = '';
+    this.submitting.set(true);
+    this.errorMessage.set('');
 
     const request = this.editingId
       ? this.projectService.updateProject(this.editingId, payload)
@@ -154,19 +154,19 @@ export class ManageProjects implements OnInit {
 
     request.subscribe({
       next: (response) => {
-        this.successMessage = response.message ||
+        this.successMessage.set(response.message ||
           (this.editingId
             ? 'Project updated successfully!'
-            : 'Project created successfully!');
+            : 'Project created successfully!'));
 
-        this.submitting = false;
+        this.submitting.set(false);
         this.closeModal();
         this.loadProjects();
       },
       error: (error) => {
-        this.errorMessage =
-          error.error?.message || 'Something went wrong.';
-        this.submitting = false;
+        this.errorMessage.set(
+          error.error?.message || 'Something went wrong.');
+        this.submitting.set(false);
       }
     });
   }
@@ -186,8 +186,8 @@ export class ManageProjects implements OnInit {
         this.loadProjects();
       },
       error: (error) => {
-        this.errorMessage =
-          error.error?.message || 'Unable to delete project.';
+        this.errorMessage.set(
+          error.error?.message || 'Unable to delete project.');
       }
     });
   }

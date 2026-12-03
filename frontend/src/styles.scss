@@ -53,3 +53,28 @@ img {
   width: min(1200px, 92%);
   margin-inline: auto;
 }
+
+html, body, div{
+  scrollbar-width: none;
+}
+
+/* Thin scrollbar */
+// ::-webkit-scrollbar {
+//   width: 2px;
+//   height: 2px;
+// }
+
+// ::-webkit-scrollbar-track {
+//   background: transparent;
+// }
+
+// ::-webkit-scrollbar-thumb {
+//   background: #6366f1;
+//   border-radius: 10px;
+// }
+
+/* Firefox */
+// * {
+//   scrollbar-width: thin;
+//   scrollbar-color: #6366f1 transparent;
+// }

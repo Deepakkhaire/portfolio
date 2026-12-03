@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 import Contact from "../models/contact.modal.js";
-import { success } from "zod";
-
 // get all messages
 export const getAllMessage = async (req, res, next)=>{
     try{
@@ -12,7 +10,7 @@ export const getAllMessage = async (req, res, next)=>{
 
         if(req.query.status == 'unread'){
             filter.isRead = false;
-        }else if(req.query.status == 'unread'){
+        }else if(req.query.status == 'read'){
             filter.isRead = true;
         }
 

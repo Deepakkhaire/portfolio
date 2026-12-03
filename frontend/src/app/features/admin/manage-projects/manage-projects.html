@@ -15,17 +15,17 @@
   </div>
 
   <!-- Alerts -->
-  @if (successMessage) {
+  @if (successMessage()) {
     <div class="alert success">
-      {{ successMessage }}
-      <button (click)="successMessage = ''">×</button>
+      {{ successMessage() }}
+      <button (click)="successMessage.set('')">×</button>
     </div>
   }
 
-  @if (errorMessage && !modalOpen) {
+  @if (errorMessage() && !modalOpen()) {
     <div class="alert error">
-      {{ errorMessage }}
-      <button (click)="errorMessage = ''">×</button>
+      {{ errorMessage() }}
+      <button (click)="errorMessage.set('')">×</button>
     </div>
   }
 
@@ -66,12 +66,12 @@
       <input
         type="search"
         placeholder="Search projects..."
-        [value]="searchText"
-        (input)="searchText = $any($event.target).value; filterProjects()"
+        [value]="searchText()"
+        (input)="searchText.set($any($event.target).value); filterProjects()"
       />
     </div>
 
-    @if (loading) {
+    @if (loading()) {
       <div class="empty-state">
         Loading projects...
       </div>
@@ -170,7 +170,7 @@
 </section>
 
 <!-- Add / Edit Modal -->
-@if (modalOpen) {
+@if (modalOpen()) {
   <div class="modal-backdrop" (click)="closeModal()">
 
     <div class="project-modal" (click)="$event.stopPropagation()">
@@ -184,8 +184,8 @@
         <button class="close-btn" (click)="closeModal()">×</button>
       </div>
 
-      @if (errorMessage) {
-        <div class="alert error">{{ errorMessage }}</div>
+      @if (errorMessage()) {
+        <div class="alert error">{{ errorMessage() }}</div>
       }
 
       <form [formGroup]="projectForm" (ngSubmit)="submitProject()">
@@ -286,8 +286,8 @@
           <button
             type="submit"
             class="save-btn"
-            [disabled]="submitting">
-            {{ submitting ? 'Saving...' : (editingId ? 'Update Project' : 'Create Project') }}
+            [disabled]="submitting()">
+            {{ submitting() ? 'Saving...' : (editingId ? 'Update Project' : 'Create Project') }}
           </button>
         </div>
 

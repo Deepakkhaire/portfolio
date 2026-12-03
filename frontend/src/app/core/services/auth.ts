@@ -72,12 +72,10 @@ export class AuthService {
   }
 
   getAdminProfile(): Observable<any> {
-    console.log(this.getToken());
-    
     return this.http.get(`${this.apiUrl}/api/auth/me`, {
-      headers: {
-        Authorization: `Bearer ${this.getToken()}`
-      }
+      // headers: {
+      //   Authorization: `Bearer ${this.getToken()}`
+      // }
     });
   }
 }

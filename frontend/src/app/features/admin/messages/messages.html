@@ -13,12 +13,12 @@
         </div>
     </div>
 
-    @if (successMessage) {
-    <div class="alert success">{{ successMessage }}</div>
+    @if (successMessage()) {
+    <div class="alert success">{{ successMessage() }}</div>
     }
 
-    @if (errorMessage) {
-    <div class="alert error">{{ errorMessage }}</div>
+    @if (errorMessage()) {
+    <div class="alert error">{{ errorMessage() }}</div>
     }
 
     <div class="messages-layout">
@@ -116,7 +116,7 @@
             }
         </div>
 
-        @if (selectedMessage; as message) {
+        @if (selectedMessage(); as message) {
         <aside class="message-detail">
 
             <div class="detail-header">

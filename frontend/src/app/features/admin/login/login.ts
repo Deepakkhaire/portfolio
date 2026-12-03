@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth';
@@ -16,8 +16,8 @@ export class Login {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  isSubmitting = false;
-  errorMessage = '';
+  isSubmitting = signal(false)
+  errorMessage = signal('');
 
   loginForm = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -25,27 +25,30 @@ export class Login {
   });
 
   onSubmit(): void {
-    this.errorMessage = '';
+    this.errorMessage.set('');
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
-    if (this.isSubmitting) {
+    if (this.isSubmitting()) {
       return;
     }
-    this.isSubmitting = true;
+    this.isSubmitting.set(true);
 
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         this.router.navigate(['/admin/dashboard']);
       },
       error: (error) => {
-        this.isSubmitting = false;
-        this.errorMessage =
-          error?.error?.message || 'Invalid email or password.';
+        this.isSubmitting.set(false);
+        this.errorMessage.set(error?.error?.message || 'Invalid email or password.');
       }
     });
+
+    setTimeout(() => {
+      this.errorMessage.set('');
+    }, 3000);
   }
 }

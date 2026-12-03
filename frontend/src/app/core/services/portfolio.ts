@@ -47,26 +47,22 @@ export class Portfolio {
   private apiUrl = Environment.BASE_URL;
   private authService = inject(AuthService);
 
-  private getHeaders(): HttpHeaders {
-    return new HttpHeaders({
-      Authorization: `Bearer ${this.authService.getToken()}`
-    });
-  }
+  // private getHeaders(): HttpHeaders {
+  //   return new HttpHeaders({
+  //     Authorization: `Bearer ${this.authService.getToken()}`
+  //   });
+  // }
 
   getAdminProjects(): Observable<ProjectResponse> {
     return this.http.get<ProjectResponse>(
       `${this.apiUrl}/api/projects/admin`,
-      { headers: this.getHeaders() }
     );
   }
 
   createProject(data: ProjectPayload): Observable<SingleProjectResponse> {
-    console.log(data);
-    
     return this.http.post<SingleProjectResponse>(
       `${this.apiUrl}/api/projects`,
       data,
-      { headers: this.getHeaders() }
     );
   }
 
@@ -77,14 +73,12 @@ export class Portfolio {
     return this.http.put<SingleProjectResponse>(
       `${this.apiUrl}/api/projects/${id}`,
       data,
-      { headers: this.getHeaders() }
     );
   }
 
   deleteProject(id: string): Observable<any> {
     return this.http.delete(
       `${this.apiUrl}/api/projects/${id}`,
-      { headers: this.getHeaders() }
     );
   }
 

@@ -1,6 +1,5 @@
 
 const errorHandler = (error, req, res, next) => {
-    console.log(error);
 
     if (error.name === 'validationError') {
         return res.status(400).json({

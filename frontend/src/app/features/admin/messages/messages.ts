@@ -15,11 +15,11 @@ export class Messages implements OnInit {
 
   // messages: ContactMessage[] = [];
   messages = signal<ContactMessage[]>([]);
-  selectedMessage: ContactMessage | null = null;
+  selectedMessage = signal<ContactMessage | null>(null) ;
 
   loading = signal(false);
-  errorMessage = '';
-  successMessage = '';
+  errorMessage = signal('');
+  successMessage = signal('');
 
   status: 'all' | 'unread' | 'read' = 'all';
 
@@ -35,7 +35,7 @@ export class Messages implements OnInit {
 
   loadMessages(): void {
     this.loading.set(true);
-    this.errorMessage = '';
+    this.errorMessage.set('');
 
     this.contactService
       .getMessages(this.currentPage, this.limit, this.status)
@@ -49,8 +49,8 @@ export class Messages implements OnInit {
         },
         error: (error) => {
           this.loading.set(false);
-          this.errorMessage =
-            error.error?.message || 'Unable to load messages.';
+          this.errorMessage.set(
+            error.error?.message || 'Unable to load messages.');
         }
       });
   }
@@ -58,12 +58,12 @@ export class Messages implements OnInit {
   changeStatus(status: 'all' | 'unread' | 'read'): void {
     this.status = status;
     this.currentPage = 1;
-    this.selectedMessage = null;
+    this.selectedMessage.set(null);
     this.loadMessages();
   }
 
   openMessage(message: ContactMessage): void {
-    this.selectedMessage = message;
+    this.selectedMessage.update((message) => message);
 
     if (!message.isRead) {
       this.markAsRead(message);
@@ -77,14 +77,14 @@ export class Messages implements OnInit {
       next: () => {
         message.isRead = true;
         
-        if (this.selectedMessage?._id === message._id) {
-          this.selectedMessage = { ...message };
+        if (this.selectedMessage()?._id === message._id) {
+          this.selectedMessage.set({ ...message });
         }
 
         this.unreadCount = Math.max(0, this.unreadCount - 1);
       },
       error: () => {
-        this.errorMessage = 'Unable to mark message as read.';
+        this.errorMessage.set('Unable to mark message as read.');
       }
     });
   }
@@ -98,13 +98,13 @@ export class Messages implements OnInit {
 
     this.contactService.deleteMessage(message._id).subscribe({
       next: () => {
-        this.successMessage = 'Message deleted successfully.';
-        this.selectedMessage = null;
+        this.successMessage.set('Message deleted successfully.');
+        this.selectedMessage.set(null);
         this.loadMessages();
       },
       error: (error) => {
-        this.errorMessage =
-          error.error?.message || 'Unable to delete message.';
+        this.errorMessage.set(
+          error.error?.message || 'Unable to delete message.');
       }
     });
   }
@@ -124,6 +124,6 @@ export class Messages implements OnInit {
   }
 
   closeMessage(): void {
-    this.selectedMessage = null;
+    this.selectedMessage.set(null);
   }
 }
