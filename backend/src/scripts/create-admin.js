@@ -18,7 +18,7 @@ const createAdmin = async () => {
 
     if (!name || !email || !password || password.length < 8) {
       throw new Error(
-        'Admin name, email and password of at least 12 characters are required'
+        'Admin name, email and password of at least 8 characters are required'
       );
     }
 
