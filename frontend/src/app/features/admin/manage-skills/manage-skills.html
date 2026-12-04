@@ -1,1 +1,298 @@
-<p>manage-skills works!</p>
+
+<section class="skills-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="page-label">CONTENT MANAGEMENT</span>
+      <h1>Skills Management</h1>
+      <p>Manage the skills displayed on your public portfolio.</p>
+    </div>
+
+    <button class="primary-btn" type="button" (click)="openAddModal()">
+      <span>＋</span> Add Skill
+    </button>
+  </div>
+
+  <!-- Alerts -->
+  @if (successMessage()) {
+    <div class="alert success-alert">
+      {{ successMessage() }}
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="alert error-alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span>Total Skills</span>
+      <strong>{{ skills().length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Published</span>
+      <strong>{{ publishedCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Drafts</span>
+      <strong>{{ draftCount() }}</strong>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search skills..."
+        [value]="searchTerm()"
+        (input)="updateSearch($any($event.target).value)">
+    </div>
+
+    <select
+      [value]="selectedCategory()"
+      (change)="updateCategory($any($event.target).value)">
+      <option value="All">All Categories</option>
+      @for (category of categories; track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+
+    <select
+      [value]="selectedStatus()"
+      (change)="updateStatus($any($event.target).value)">
+      <option value="All">All Status</option>
+      <option value="Published">Published</option>
+      <option value="Draft">Draft</option>
+    </select>
+  </div>
+
+  <!-- Skills Table -->
+  <div class="table-card">
+
+    @if (isLoading()) {
+      <div class="table-state">
+        <div class="spinner"></div>
+        <p>Loading skills...</p>
+      </div>
+    }
+
+    @if (!isLoading() && filteredSkills().length === 0) {
+      <div class="table-state">
+        <span class="empty-icon">◇</span>
+        <h3>No skills found</h3>
+        <p>Add a new skill or change your search filters.</p>
+      </div>
+    }
+
+    @if (!isLoading() && filteredSkills().length > 0) {
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>SKILL</th>
+              <th>CATEGORY</th>
+              <th>PROFICIENCY</th>
+              <th>ORDER</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (skill of filteredSkills(); track skill._id) {
+              <tr>
+                <td>
+                  <div class="skill-name">
+                    <span class="skill-icon">✦</span>
+                    <strong>{{ skill.name }}</strong>
+                  </div>
+                </td>
+
+                <td>
+                  <span class="category-badge">
+                    {{ skill.category }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="proficiency">
+                    <div class="progress-track">
+                      <div
+                        class="progress-fill"
+                        [style.width.%]="skill.level">
+                      </div>
+                    </div>
+                    <span>{{ skill.level }}%</span>
+                  </div>
+                </td>
+
+                <td>{{ skill.sortOrder }}</td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.published]="skill.isPublished"
+                    [class.draft]="!skill.isPublished">
+                    {{ skill.isPublished ? 'Published' : 'Draft' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="action-buttons">
+                    <button
+                      type="button"
+                      class="action-btn"
+                      title="Edit skill"
+                      (click)="openEditModal(skill)">
+                      ✎
+                    </button>
+
+                    <button
+                      type="button"
+                      class="action-btn"
+                      title="Toggle publish status"
+                      (click)="togglePublish(skill)">
+                      {{ skill.isPublished ? '◉' : '○' }}
+                    </button>
+
+                    <button
+                      type="button"
+                      class="action-btn delete-btn"
+                      title="Delete skill"
+                      (click)="deleteSkill(skill)">
+                      🗑
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </div>
+</section>
+
+<!-- Add/Edit Modal -->
+@if (showModal()) {
+  <div class="modal-backdrop" (click)="closeModal()">
+
+    <div
+      class="skill-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="skill-modal-title"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <span class="page-label">SKILL DETAILS</span>
+          <h2 id="skill-modal-title">
+            {{ selectedSkill() ? 'Edit Skill' : 'Add New Skill' }}
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="close-btn"
+          [disabled]="isSaving()"
+          (click)="closeModal()">
+          ×
+        </button>
+      </div>
+
+      <form [formGroup]="skillForm" (ngSubmit)="saveSkill()">
+
+        <div class="form-group">
+          <label for="skillName">Skill Name</label>
+          <input
+            id="skillName"
+            type="text"
+            formControlName="name"
+            placeholder="e.g. Angular">
+
+          @if (skillForm.controls.name.touched && skillForm.controls.name.invalid) {
+            <small class="field-error">
+              Enter a skill name between 2 and 50 characters.
+            </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="skillCategory">Category</label>
+          <select id="skillCategory" formControlName="category">
+            @for (category of categories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="skillLevel">Proficiency Level</label>
+            <input
+              id="skillLevel"
+              type="number"
+              formControlName="level"
+              min="0"
+              max="100">
+
+            @if (skillForm.controls.level.touched && skillForm.controls.level.invalid) {
+              <small class="field-error">
+                Enter a value between 0 and 100.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="sortOrder">Display Order</label>
+            <input
+              id="sortOrder"
+              type="number"
+              formControlName="sortOrder"
+              min="0">
+          </div>
+        </div>
+
+        <div class="publish-option">
+          <div>
+            <strong>Publish Skill</strong>
+            <p>Show this skill on your public portfolio.</p>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" formControlName="isPublished">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="secondary-btn"
+            [disabled]="isSaving()"
+            (click)="closeModal()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="primary-btn"
+            [disabled]="isSaving()">
+            {{ isSaving() ? 'Saving...' : (selectedSkill() ? 'Update Skill' : 'Create Skill') }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+}

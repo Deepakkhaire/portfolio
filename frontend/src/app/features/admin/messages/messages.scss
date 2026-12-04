@@ -1,6 +1,6 @@
 
 .messages-page {
-  padding: 30px;
+  // padding: 30px;
   color: #f8fafc;
 }
 
@@ -49,7 +49,7 @@
 
 .messages-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 350px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }

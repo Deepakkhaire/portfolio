@@ -55,6 +55,38 @@ export interface Project {
   updatedAt: string;
 }
 
+export interface Skill {
+  _id: string;
+  name: string;
+  category: 'Frontend' | 'Backend' | 'Database' | 'Tools';
+  level: number;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SkillPayload {
+  name: string;
+  category: 'Frontend' | 'Backend' | 'Database' | 'Tools';
+  level: number;
+  sortOrder: number;
+  isPublished: boolean;
+}
+
+export interface SkillsResponse {
+  success: boolean;
+  count: number;
+  data: Skill[];
+}
+
+export interface SkillResponse {
+  success: boolean;
+  message: string;
+  data: Skill;
+}
+
+
 export interface ProjectsResponse {
   success: boolean;
   message?: string;
@@ -66,12 +98,7 @@ export class Portfolio {
   private apiUrl = Environment.BASE_URL;
   private authService = inject(AuthService);
 
-  // private getHeaders(): HttpHeaders {
-  //   return new HttpHeaders({
-  //     Authorization: `Bearer ${this.authService.getToken()}`
-  //   });
-  // }
-
+  // projects
   getAdminProjects(): Observable<ProjectResponse> {
     return this.http.get<ProjectResponse>(
       `${this.apiUrl}/api/projects/admin`,
@@ -105,4 +132,35 @@ export class Portfolio {
     );
   }
 
+  // skills 
+  
+
+  getSkills() {
+    return this.http.get<SkillsResponse>(
+      `${this.apiUrl}/api/skills/admin`,
+    );
+  }
+
+  createSkill(payload: SkillPayload) {
+    return this.http.post<SkillResponse>(
+      `${this.apiUrl}/api/skills`,
+      payload,
+    );
+  }
+
+  updateSkill(id: string, payload: SkillPayload) {
+    return this.http.put<SkillResponse>(
+      `${this.apiUrl}/api/skills/${id}`,
+      payload,
+    );
+  }
+
+  deleteSkill(id: string) {
+    return this.http.delete<{
+      success: boolean;
+      message: string;
+    }>(
+      `${this.apiUrl}/api/skills/${id}`,
+    );
+  }
 }

@@ -39,7 +39,7 @@ export class Login {
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
         this.isSubmitting.set(false);
-        this.router.navigate(['/admin/dashboard']);
+        this.router.navigate(['/admin']);
       },
       error: (error) => {
         this.isSubmitting.set(false);

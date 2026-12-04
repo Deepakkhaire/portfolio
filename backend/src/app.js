@@ -7,6 +7,7 @@ import projectRoutes from './routes/project.routes.js';
 import contactRoutes from './routes/contact.routes.js';
 import adminContactRoutes from './routes/admin-contact.routes.js';
 import errorHandler from './middleware/error.middleware.js';
+import skillsRoutes from "./routes/skills.routes.js"
 const app = express();
 
 app.use(helmet());
@@ -37,6 +38,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/admin/contacts', adminContactRoutes);
+app.use('/api/skills', skillsRoutes);
 
 app.use((req, res)=>{
     res.status(404).json({

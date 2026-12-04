@@ -1,0 +1,120 @@
+<aside
+  class="sidebar"
+  [class.collapsed]="isCollapsed()"
+  [class.mobile-open]="isMobileOpen()">
+
+  <!-- Brand -->
+  <div class="sidebar-brand">
+
+    <span class="brand-icon">DK</span>
+
+    @if (!isCollapsed()) {
+      <span class="brand-text">Portfolio Admin</span>
+    }
+
+    <!-- Desktop Toggle -->
+    <button
+      class="toggle-btn desktop-toggle"
+      (click)="toggle()"
+      aria-label="Collapse sidebar">
+
+      {{ isCollapsed() ? '☰' : '✕' }}
+
+    </button>
+
+    <!-- Mobile Close -->
+    <button
+      class="mobile-close-btn"
+      (click)="close()"
+      aria-label="Close sidebar">
+
+      ✕
+
+    </button>
+
+  </div>
+
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+
+    <a routerLink="/admin"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }"
+       (click)="close()">
+
+      <span class="nav-icon">⌂</span>
+
+      @if (!isCollapsed()) {
+        <span class="nav-text">Dashboard</span>
+      }
+
+    </a>
+
+
+    <a routerLink="/admin/projects"
+       routerLinkActive="active"
+       (click)="close()">
+
+      <span class="nav-icon">▣</span>
+
+      @if (!isCollapsed()) {
+        <span class="nav-text">Projects</span>
+      }
+
+    </a>
+
+
+    <a routerLink="/admin/messages"
+       routerLinkActive="active"
+       (click)="close()">
+
+      <span class="nav-icon">✉</span>
+
+      @if (!isCollapsed()) {
+        <span class="nav-text">Messages</span>
+      }
+
+    </a>
+
+
+    <a routerLink="/admin/skills"
+       routerLinkActive="active"
+       (click)="close()">
+
+      <span class="nav-icon">⚡</span>
+
+      @if (!isCollapsed()) {
+        <span class="nav-text">Skills</span>
+      }
+
+    </a>
+
+
+    <a routerLink="/admin/experience"
+       routerLinkActive="active"
+       (click)="close()">
+
+      <span class="nav-icon">▤</span>
+
+      @if (!isCollapsed()) {
+        <span class="nav-text">Experience</span>
+      }
+
+    </a>
+
+  </nav>
+
+
+  <!-- Logout -->
+  <button class="logout-btn" (click)="logout()">
+
+    <span class="nav-icon">↪</span>
+
+    @if (!isCollapsed()) {
+      <span class="nav-text">Logout</span>
+    }
+
+  </button>
+
+</aside>

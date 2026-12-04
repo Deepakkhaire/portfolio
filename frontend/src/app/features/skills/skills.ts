@@ -62,7 +62,7 @@ export class Skills {
         { name: 'Git', level: 'Proficient', percentage: 80, icon: 'G' },
         { name: 'GitHub', level: 'Proficient', percentage: 80, icon: 'GH' },
         { name: 'VS Code', level: 'Advanced', percentage: 90, icon: 'VS' },
-        { name: 'npm', level: 'Proficient', percentage: 80, icon: 'N' }
+        { name: 'Postman', level: 'Proficient', percentage: 80, icon: 'P' }
       ]
     }
   ];

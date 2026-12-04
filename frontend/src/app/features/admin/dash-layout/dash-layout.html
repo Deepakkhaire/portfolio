@@ -1,0 +1,42 @@
+<div
+  class="dashboard-page"
+  [class.sidebar-collapsed]="isSidebarCollapsed()"
+  [class.mobile-menu-open]="isMobileSidebarOpen()">
+
+  <!-- Mobile Overlay -->
+  @if (isMobileSidebarOpen()) {
+    <div
+      class="sidebar-overlay"
+      (click)="closeMobileSidebar()">
+    </div>
+  }
+
+  <!-- Sidebar -->
+  <app-sidebar
+    [isCollapsed]="isSidebarCollapsed()"
+    [isMobileOpen]="isMobileSidebarOpen()"
+    (toggleSidebar)="toggleSidebar()"
+    (closeMobile)="closeMobileSidebar()"
+    (logoutEvent)="logout()">
+  </app-sidebar>
+
+  <!-- Main Content -->
+  <main class="dashboard-content">
+
+    <!-- Mobile Header -->
+    <button
+      class="mobile-menu-btn"
+      (click)="openMobileSidebar()"
+      aria-label="Open sidebar">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>
