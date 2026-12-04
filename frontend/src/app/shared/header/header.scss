@@ -76,25 +76,31 @@
   color: #38bdf8;
 }
 
-.nav-contact {
+.nav-contact span{
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 18px;
+  padding: 5px 12px;
   color: #e0f2fe;
   text-decoration: none;
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 9px;
   background: rgba(56, 189, 248, 0.08);
-  font-size: 14px;
+  font-size: 22px;
   font-weight: 600;
-  transition: 0.25s ease;
+  transition: .4s ease;
+  position: relative;
 }
 
+.nav-contact span:hover { 
+  transform: rotate(360deg);
+}
 .nav-contact:hover {
   background: #38bdf8;
   color: #07111d;
-  transform: translateY(-2px);
+  cursor: pointer;
+  border-radius: 9px !important;
+  // transform: translateY(-2px);
 }
 
 .menu-toggle,
@@ -151,4 +157,23 @@
     color: #38bdf8;
     text-align: center;
   }
+}
+
+
+.custom-drpdwn{
+    display: block;
+    min-height: 115px;
+    border-radius: 9px;
+    min-width: 115px;
+    position: absolute;
+    background: radial-gradient( circle at 50% 35%, rgba(56, 189, 248, 0.12), transparent 45%), #06425d;
+    right: 10px;
+    .list-menu{
+    list-style: none;
+    padding: 10px;
+    border-bottom: 1px solid #5f5959;
+    color: #fff;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    }
 }

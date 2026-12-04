@@ -7,51 +7,78 @@
             <p>Technologies and tools I use to bring ideas to life.</p>
         </div>
 
-        <div class="skills-grid">
-
-            @for (category of categories; track category.title) {
-            <div class="skill-category">
-
-                <div class="category-header">
-                    <div class="category-icon">
-                        {{ category.icon }}
-                    </div>
-
-                    <div>
-                        <h3>{{ category.title }}</h3>
-                        <p>{{ category.description }}</p>
-                    </div>
-                </div>
-
-                <div class="skills-list">
-
-                    @for (skill of category.skills; track skill.name) {
-                    <div class="skill-item">
-
-                        <div class="skill-info">
-                            <div class="skill-name">
-                                <span class="skill-icon">{{ skill.icon }}</span>
-                                <span>{{ skill.name }}</span>
-                            </div>
-
-                            <span class="skill-level">{{ skill.level }}</span>
-                        </div>
-
-                        <div class="skill-progress" role="progressbar" [attr.aria-label]="skill.name + ' proficiency'"
-                            [attr.aria-valuenow]="skill.percentage" aria-valuemin="0" aria-valuemax="100">
-
-                            <div class="progress-fill" [style.width.%]="skill.percentage">
-                            </div>
-
-                        </div>
-                    </div>
-                    }
-
-                </div>
+        @if (isLoading()) {
+            <div class="skills-message">
+                Loading skills...
             </div>
-            }
+        }
 
-        </div>
+        @if (errorMessage()) {
+            <div class="skills-message error">
+                {{ errorMessage() }}
+            </div>
+        }
+
+        @if (!isLoading() && !errorMessage() && categories().length === 0) {
+            <div class="skills-message">
+                Skills will be updated soon.
+            </div>
+        }
+
+        @if (!isLoading() && categories().length > 0) {
+            <div class="skills-grid">
+
+                @for (category of categories(); track category.title) {
+                    <div class="skill-category">
+
+                        <div class="category-header">
+                            <div class="category-icon">
+                                {{ category.icon }}
+                            </div>
+
+                            <div>
+                                <h3>{{ category.title }}</h3>
+                                <p>{{ category.description }}</p>
+                            </div>
+                        </div>
+
+                        <div class="skills-list">
+
+                            @for (skill of category.skills; track skill.name) {
+                                <div class="skill-item">
+
+                                    <div class="skill-info">
+                                        <div class="skill-name">
+                                            <span class="skill-icon">{{ skill.icon }}</span>
+                                            <span>{{ skill.name }}</span>
+                                        </div>
+
+                                        <span class="skill-level">{{ skill.level }}</span>
+                                    </div>
+
+                                    <div
+                                        class="skill-progress"
+                                        role="progressbar"
+                                        [attr.aria-label]="skill.name + ' proficiency'"
+                                        [attr.aria-valuenow]="skill.percentage"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100">
+
+                                        <div
+                                            class="progress-fill"
+                                            [style.width.%]="skill.percentage">
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
 
         <div class="skills-footer">
             <span class="footer-star">✦</span>

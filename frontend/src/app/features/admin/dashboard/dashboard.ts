@@ -1,14 +1,12 @@
 
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth'
-import { log } from 'console';
-import { Sidebar } from '../sidebar/sidebar';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, Sidebar],
+  imports: [],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
@@ -23,8 +21,6 @@ export class Dashboard {
   ngOnInit(): void {
     this.authService.getAdminProfile().subscribe({
       next: (response) => {
-        console.log(response);
-
         this.adminName.set(response.data.name);
       },
       error: () => {

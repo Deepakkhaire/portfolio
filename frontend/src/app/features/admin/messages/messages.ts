@@ -71,8 +71,6 @@ export class Messages implements OnInit {
   }
 
   markAsRead(message: ContactMessage): void {
-    console.log(message);
-    
     this.contactService.markAsRead(message._id).subscribe({
       next: () => {
         message.isRead = true;

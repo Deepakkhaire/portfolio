@@ -16,8 +16,15 @@
       }
     </div>
 
-    <a class="nav-contact" href="#contact">
-      Let's Talk <span>↗</span>
+    <a class="nav-contact" (mouseover)="onHover($event)" (mouseleave)="onLeave($event)">
+      <span>&#9881;</span>
+      @if(drpdwn()){
+      <div class="custom-drpdwn">
+        <ul class="list-menu">
+          <li routerLink="/admin/login">&#128274; Login </li>
+        </ul>
+      </div>
+    }
     </a>
 
     <button
@@ -41,8 +48,8 @@
           {{ link.label }}
         </a>
       }
-      <a href="#contact" class="mobile-contact" (click)="closeMenu()">
-        Let's Talk ↗
+      <a routerLink="/admin/login" (click)="closeMenu()">
+        &#128274; Login
       </a>
     </div>
   }

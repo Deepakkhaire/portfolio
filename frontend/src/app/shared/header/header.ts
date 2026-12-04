@@ -1,13 +1,15 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
 })
 export class Header {
   menuOpen = signal(false);
+  drpdwn = signal(false);
 
   navLinks = [
     { label: 'Home', href: '#home' },
@@ -21,8 +23,14 @@ export class Header {
   closeMenu() {
     this.menuOpen.set(false);
   }
-
+  
   toggleMenu() {
     this.menuOpen.update(value => !value);
+  }
+  onHover(event : Event){
+    this.drpdwn.set(true);
+  }
+  onLeave(event : Event){
+    this.drpdwn.set(false);
   }
 }

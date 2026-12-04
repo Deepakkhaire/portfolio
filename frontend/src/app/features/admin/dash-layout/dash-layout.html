@@ -1,42 +1,36 @@
-<div
-  class="dashboard-page"
-  [class.sidebar-collapsed]="isSidebarCollapsed()"
-  [class.mobile-menu-open]="isMobileSidebarOpen()">
+<div class="dashboard-page" [class.sidebar-collapsed]="isSidebarCollapsed()"
+    [class.mobile-menu-open]="isMobileSidebarOpen()">
 
-  <!-- Mobile Overlay -->
-  @if (isMobileSidebarOpen()) {
-    <div
-      class="sidebar-overlay"
-      (click)="closeMobileSidebar()">
+    <!-- Mobile Overlay -->
+    @if (isMobileSidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeMobileSidebar()">
     </div>
-  }
+    }
 
-  <!-- Sidebar -->
-  <app-sidebar
-    [isCollapsed]="isSidebarCollapsed()"
-    [isMobileOpen]="isMobileSidebarOpen()"
-    (toggleSidebar)="toggleSidebar()"
-    (closeMobile)="closeMobileSidebar()"
-    (logoutEvent)="logout()">
-  </app-sidebar>
+    <!-- Sidebar -->
+    <app-sidebar [isCollapsed]="isSidebarCollapsed()" [isMobileOpen]="isMobileSidebarOpen()"
+        (toggleSidebar)="toggleSidebar()" (closeMobile)="closeMobileSidebar()" (logoutEvent)="logout()">
+    </app-sidebar>
 
-  <!-- Main Content -->
-  <main class="dashboard-content">
+    <!-- Main Content -->
+    <main class="dashboard-content">
 
-    <!-- Mobile Header -->
-    <button
-      class="mobile-menu-btn"
-      (click)="openMobileSidebar()"
-      aria-label="Open sidebar">
+        <!-- Mobile Header -->
+        <div class="dash-header">
+            <div class="logo-txt">
+            <span class="avatar">DK</span>
+            <span class="page-label">ADMIN PANEL</span>
+        </div>
+            <button class="mobile-menu-btn" (click)="openMobileSidebar()" aria-label="Open sidebar">
 
-      <span></span>
-      <span></span>
-      <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
 
-    </button>
+            </button>
+        </div>
+        <router-outlet></router-outlet>
 
-    <router-outlet></router-outlet>
-
-  </main>
+    </main>
 
 </div>

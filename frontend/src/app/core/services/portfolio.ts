@@ -3,7 +3,6 @@ import { inject, Service } from '@angular/core';
 import { Environment } from '../environments/environment';
 import { AuthService } from './auth';
 import { Observable } from 'rxjs';
-import { log } from 'console';
 
 export interface Project {
   _id: string;
@@ -92,6 +91,17 @@ export interface ProjectsResponse {
   message?: string;
   data: Project[];
 }
+export interface Skill {
+  _id: string;
+  name: string;
+  category: 'Frontend' | 'Backend' | 'Database' | 'Tools';
+  level: number;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 @Service()
 export class Portfolio {
   private http = inject(HttpClient);
@@ -162,5 +172,8 @@ export class Portfolio {
     }>(
       `${this.apiUrl}/api/skills/${id}`,
     );
+  }
+  getSkillsPublic(): Observable<SkillsResponse> {
+    return this.http.get<SkillsResponse>(`${this.apiUrl}/api/skills`);
   }
 }
