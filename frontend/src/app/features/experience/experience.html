@@ -10,7 +10,7 @@
 
     <div class="timeline">
 
-      @for (item of experiences; track item.company + item.role) {
+      @for (item of experiences(); track item.company + item.role) {
         <article class="timeline-item">
 
           <div class="timeline-marker">

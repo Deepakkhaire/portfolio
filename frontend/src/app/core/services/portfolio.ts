@@ -102,6 +102,51 @@ export interface Skill {
   updatedAt: string;
 }
 
+export interface Experience {
+  _id: string;
+  position: string;
+  company: string;
+  employmentType: string;
+  location: string;
+  startDate: string;
+  endDate: string | null;
+  isCurrent: boolean;
+  description: string;
+  responsibilities: string[];
+  technologies: string[];
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ExperiencePayload {
+  position: string;
+  company: string;
+  employmentType: string;
+  location: string;
+  startDate: string;
+  endDate: string | null;
+  isCurrent: boolean;
+  description: string;
+  responsibilities: string[];
+  technologies: string[];
+  sortOrder: number;
+  isPublished: boolean;
+}
+
+export interface ExperiencesResponse {
+  success: boolean;
+  count: number;
+  data: Experience[];
+}
+
+export interface ExperienceResponse {
+  success: boolean;
+  message: string;
+  data: Experience;
+}
+
 @Service()
 export class Portfolio {
   private http = inject(HttpClient);
@@ -143,7 +188,6 @@ export class Portfolio {
   }
 
   // skills 
-  
 
   getSkills() {
     return this.http.get<SkillsResponse>(
@@ -175,5 +219,26 @@ export class Portfolio {
   }
   getSkillsPublic(): Observable<SkillsResponse> {
     return this.http.get<SkillsResponse>(`${this.apiUrl}/api/skills`);
+  }
+
+  // experiences
+  getExperiences():Observable<ExperiencesResponse>{
+    return this.http.get<ExperiencesResponse>(`${this.apiUrl}/api/exp/admin`)
+  }
+
+  getExperiencesPublic():Observable<ExperiencesResponse>{
+    return this.http.get<ExperiencesResponse>(`${this.apiUrl}/api/exp`)
+  }
+
+  createExp(payload : ExperiencePayload):Observable<ExperiencePayload>{
+    return this.http.post<ExperiencePayload>(`${this.apiUrl}/api/exp`, payload)
+  }
+
+  updateExp(id : string, payload : Partial<ExperiencePayload>) : Observable<ExperiencePayload>{
+    return this.http.put<ExperiencePayload>(`${this.apiUrl}/api/exp/${id}`, payload)
+  }
+
+  deleteExp(id : string):Observable<any>{
+    return this.http.delete<any>(`${this.apiUrl}/api/exp/${id}`)
   }
 }

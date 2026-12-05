@@ -1,1 +1,360 @@
-<p>manage-experience works!</p>
+<div class="experience-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <span class="page-label">PORTFOLIO MANAGEMENT</span>
+            <h1>Experience <span>Management</span></h1>
+            <p>Manage your professional experience and career journey.</p>
+        </div>
+
+        <button class="btn-primary" type="button" (click)="openAddModal()">
+            <span>＋</span> Add Experience
+        </button>
+    </div>
+
+    <!-- Alerts -->
+    @if (successMessage()) {
+    <div class="alert success">
+        <span>✓</span>
+        {{ successMessage() }}
+        <button type="button" (click)="clearMessages()">×</button>
+    </div>
+    }
+
+    @if (errorMessage() && !isModalOpen()) {
+    <div class="alert error">
+        <span>!</span>
+        {{ errorMessage() }}
+        <button type="button" (click)="clearMessages()">×</button>
+    </div>
+    }
+
+    <!-- Stats -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">▤</div>
+            <div>
+                <span>Total Experience</span>
+                <h2>{{ experiences().length }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon published-icon">✓</div>
+            <div>
+                <span>Published</span>
+                <h2>{{ publishedCount() }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon draft-icon">◷</div>
+            <div>
+                <span>Drafts</span>
+                <h2>{{ draftCount() }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon current-icon">✦</div>
+            <div>
+                <span>Currently Working</span>
+                <h2>{{ currentCount() }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Experience List -->
+    <div class="content-card">
+
+        <div class="content-header">
+            <div>
+                <h2>Professional Experience</h2>
+                <p>Manage all your work history here.</p>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" placeholder="Search experience..." [value]="searchTerm()"
+                        (input)="searchTerm.set($any($event.target).value)">
+                </div>
+
+                <select [value]="selectedStatus()" (change)="selectedStatus.set($any($event.target).value)">
+                    <option value="all">All Status</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                </select>
+            </div>
+        </div>
+
+        @if (isLoading()) {
+        <div class="empty-state">
+            <div class="loader"></div>
+            <p>Loading experiences...</p>
+        </div>
+        }
+
+        @if (!isLoading() && filteredExperiences().length > 0) {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>POSITION</th>
+                        <th>COMPANY</th>
+                        <th>EMPLOYMENT</th>
+                        <th>DURATION</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (experience of filteredExperiences(); track experience._id) {
+                    <tr>
+                        <td>
+                            <div class="position-cell">
+                                <strong>{{ experience.position }}</strong>
+                                <span>{{ experience.location || 'Location not specified' }}</span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <strong class="company-name">{{ experience.company }}</strong>
+                        </td>
+
+                        <td>
+                            <span class="employment-badge">
+                                {{ experience.employmentType }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="duration-cell">
+                                <span>{{ experience.startDate | date:'MMM yyyy' }}</span>
+                                <span class="date-separator">—</span>
+                                <span>
+                                    {{ experience.isCurrent
+                                    ? 'Present'
+                                    : (experience.endDate | date:'MMM yyyy') || 'N/A' }}
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <button type="button" class="status-badge" [class.published]="experience.isPublished"
+                                [class.draft]="!experience.isPublished" (click)="togglePublish(experience)">
+                                {{ experience.isPublished ? 'Published' : 'Draft' }}
+                            </button>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <button type="button" class="action-btn edit-btn" title="Edit experience"
+                                    (click)="openEditModal(experience)">
+                                    ✎
+                                </button>
+
+                                <button type="button" class="action-btn delete-btn" title="Delete experience"
+                                    (click)="deleteExperience(experience)">
+                                    ×
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+
+        @if (!isLoading() && filteredExperiences().length === 0) {
+        <div class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>No experiences found</h3>
+            <p>
+                {{ experiences().length === 0
+                ? 'Start by adding your first professional experience.'
+                : 'Try changing your search or filter.' }}
+            </p>
+
+            @if (experiences().length === 0) {
+            <button class="btn-primary" type="button" (click)="openAddModal()">
+                Add Your First Experience
+            </button>
+            }
+        </div>
+        }
+
+    </div>
+
+</div>
+
+<!-- Add / Edit Modal -->
+@if (isModalOpen()) {
+<div class="modal-overlay" (click)="closeModal()">
+
+    <div class="experience-modal" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+            <div>
+                <span class="page-label">EXPERIENCE DETAILS</span>
+                <h2>
+                    {{ selectedExperience() ? 'Edit Experience' : 'Add Experience' }}
+                </h2>
+                <p>Enter your professional work details.</p>
+            </div>
+
+            <button type="button" class="modal-close" (click)="closeModal()">×</button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submitForm()">
+
+            @if (errorMessage()) {
+            <div class="alert error modal-alert">
+                {{ errorMessage() }}
+            </div>
+            }
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Job Position <span>*</span></label>
+                    <input type="text" formControlName="position" placeholder="e.g. Frontend Developer">
+
+                    @if (form.controls.position.touched && form.controls.position.invalid) {
+                    <small>Position must contain at least 2 characters.</small>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name <span>*</span></label>
+                    <input type="text" formControlName="company" placeholder="e.g. ABC Technologies">
+
+                    @if (form.controls.company.touched && form.controls.company.invalid) {
+                    <small>Company name must contain at least 2 characters.</small>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label>Employment Type <span>*</span></label>
+                    <select formControlName="employmentType">
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Freelance">Freelance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" formControlName="location" placeholder="e.g. Pune, India">
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date <span>*</span></label>
+                    <input type="date" formControlName="startDate">
+
+                    @if (form.controls.startDate.touched && form.controls.startDate.invalid) {
+                    <small>Start date is required.</small>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" formControlName="endDate" [disabled]="form.controls.isCurrent.value  === true">
+
+                    @if (form.controls.isCurrent.value) {
+                    <small>End date is automatically set to Present.</small>
+                    }
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Description <span>*</span></label>
+                    <textarea rows="4" formControlName="description"
+                        placeholder="Describe your responsibilities, achievements and work...">
+            </textarea>
+
+                    @if (form.controls.description.touched && form.controls.description.invalid) {
+                    <small>Description must contain at least 10 characters.</small>
+                    }
+                </div>
+                <!-- Responsibilities -->
+                <div class="form-group full-width responsibilities-form">
+                    <div class="responsibilities-header">
+                        <label>Key Responsibilities</label>
+
+                        <button type="button" class="btn-add-responsibility" (click)="addResponsibility()">
+                            + Add Responsibility
+                        </button>
+                    </div>
+
+                    <div formArrayName="responsibilities" class="responsibilities-list">
+
+                        @for (control of responsibilities.controls; track $index; let i = $index) {
+                        <div class="responsibility-input">
+                            <input type="text" [formControlName]="i"
+                                placeholder="e.g. Developed reusable Angular components">
+
+                            <button type="button" class="btn-remove-responsibility"
+                                [disabled]="responsibilities.length === 1" (click)="removeResponsibility(i)">
+                                ×
+                            </button>
+                        </div>
+
+                        @if (control.touched && control.invalid) {
+                        <small>Responsibility must contain at least 2 characters.</small>
+                        }
+                        }
+
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Technologies</label>
+                    <input type="text" formControlName="technologies" placeholder="Angular, TypeScript, Node.js">
+
+                    <small>Separate technologies using commas.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Display Order</label>
+                    <input type="number" min="0" formControlName="sortOrder">
+                </div>
+
+                <div class="form-group">
+                    <label>Options</label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" formControlName="isCurrent" (change)="onCurrentChange()">
+                        <span>Currently working here</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" formControlName="isPublished">
+                        <span>Publish on portfolio</span>
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" [disabled]="isSaving()" (click)="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary" [disabled]="isSaving()">
+                    {{ isSaving()
+                    ? 'Saving...'
+                    : (selectedExperience() ? 'Update Experience' : 'Save Experience') }}
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+}
