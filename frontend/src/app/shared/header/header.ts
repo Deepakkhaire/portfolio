@@ -12,25 +12,25 @@ export class Header {
   drpdwn = signal(false);
 
   navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Contact', href: '#contact' }
+    { label: 'Home', href: '#home', icon: '🏠' },
+    { label: 'About', href: '#about', icon: '👨‍💻' },
+    { label: 'Skills', href: '#skills', icon: '⚡' },
+    { label: 'Projects', href: '#projects', icon: '🚀' },
+    { label: 'Experience', href: '#experience', icon: '💼' },
+    { label: 'Contact', href: '#contact', icon: '📩' }
   ];
 
   closeMenu() {
     this.menuOpen.set(false);
   }
-  
+
   toggleMenu() {
     this.menuOpen.update(value => !value);
   }
-  onHover(event : Event){
+  onHover(event: Event) {
     this.drpdwn.set(true);
   }
-  onLeave(event : Event){
+  onLeave(event: Event) {
     this.drpdwn.set(false);
   }
 }

@@ -22,6 +22,7 @@
       <div class="custom-drpdwn">
         <ul class="list-menu">
           <li routerLink="/admin/login">&#128274; Login </li>
+          <li style="opacity: .3;cursor: not-allowed;">🎨 Theme </li>
         </ul>
       </div>
     }
@@ -45,11 +46,14 @@
     <div class="mobile-nav">
       @for (link of navLinks; track link.href) {
         <a [href]="link.href" (click)="closeMenu()">
-          {{ link.label }}
+          <span>{{link.icon}}</span> {{ link.label }}
         </a>
       }
       <a routerLink="/admin/login" (click)="closeMenu()">
         &#128274; Login
+      </a>
+      <a (click)="closeMenu()" style="opacity: .3;cursor: not-allowed;">
+        <span>🎨</span>Theme
       </a>
     </div>
   }

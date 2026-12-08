@@ -11,7 +11,7 @@
     <div class="timeline">
 
       @for (item of experiences(); track item.company + item.role) {
-        <article class="timeline-item">
+        <article class="timeline-item" appSmoothAnime [animationDelay]="200">
 
           <div class="timeline-marker">
             <span></span>

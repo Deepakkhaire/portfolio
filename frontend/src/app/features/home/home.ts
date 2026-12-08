@@ -6,9 +6,10 @@ import { Skills } from '../skills/skills';
 import { Projects } from '../projects/projects';
 import { Experience } from '../experience/experience';
 import { Contact } from '../contact/contact';
+import { SmoothAnime } from '../../core/directives/smooth-anime';
 
 @Component({
-  imports: [CommonModule, Header, About, Skills, Projects, Experience, Contact],
+  imports: [CommonModule, Header, About, Skills, Projects, Experience, Contact, SmoothAnime],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

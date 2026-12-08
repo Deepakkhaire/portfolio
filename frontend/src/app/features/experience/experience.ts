@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Portfolio } from '../../core/services/portfolio';
+import { SmoothAnime } from '../../core/directives/smooth-anime';
 
 interface ExperienceItem {
   role: string;
@@ -14,7 +15,7 @@ interface ExperienceItem {
 }
 
 @Component({
-  imports: [],
+  imports: [SmoothAnime],
   selector: 'app-experience',
   styleUrl: './experience.scss',
   templateUrl: './experience.html',
