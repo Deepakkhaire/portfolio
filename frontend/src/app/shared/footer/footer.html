@@ -1,1 +1,25 @@
-<p>footer works!</p>
+<footer>
+    <div class="footer-section">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <a class="brand" href="#home">
+                    <span class="brand-mark">&lt;/&gt;</span>
+                    <span>Deepak<span class="brand-dot">.</span></span>
+                </a>
+                <div class="top-line"><small> Copyrights @2026. All Right Reserved.</small></div>
+            </div>
+            <div class="footer-icons">
+                <ul class="icons-list">
+                    <li class="social-links">
+                        @for (social of socialLinks; track social.name) {
+                        <a [href]="social.url" [attr.aria-label]="social.name" target="_blank" rel="noopener noreferrer"
+                            class="social-icon">
+                            <fa-icon [icon]="social.icon"></fa-icon>
+                        </a>
+                    }
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
