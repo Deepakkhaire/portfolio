@@ -27,6 +27,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets"
               }
             ],
             "styles": [
@@ -58,12 +63,12 @@
               "outputHashing": "all"
             },
             "development": {
-               "fileReplacements": [
-                  {
-                    "replace": "src/app/core/environments/environment.ts",
-                    "with": "src/app/core/environments/environment.development.ts"
-                  }
-                ],
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/environments/environment.ts",
+                  "with": "src/app/core/environments/environment.development.ts"
+                }
+              ],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
